@@ -39,4 +39,3 @@
 #skills svg{width:28px;height:28px}
 }
 @media print{.credentials{margin:0}.credentials a{color:black}}
-@media print{dialog[open] h2{margin:12px 0 5px;font-size:17pt}dialog[open] p{margin:4px 0}dialog[open] *{line-height:1.17}dialog[open] .credentials{margin-top:8px}}
