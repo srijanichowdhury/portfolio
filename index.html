@@ -6,8 +6,20 @@ main,footer{width:min(86%,1080px);margin:auto}section{padding:100px 0;border-bot
 #menu{display:none}
 @media(max-width:760px){#menu{display:block;font-size:24px}nav{padding:18px 0;gap:16px}nav .pill{margin-left:auto}nav div{display:none}nav.open div{display:flex;position:absolute;top:75px;background:#1d1939;z-index:2;width:87%;padding:24px;border-radius:16px;flex-direction:column;gap:22px}h1{font-size:clamp(50px,15vw,80px)}em{display:block}.hero{top:45%}header p{font-size:17px}.pill{padding:13px 18px}article{display:block}.art{margin-bottom:25px}section{padding:62px 0}summary span{max-width:84%}small{font-size:12px}h3{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{--bar:76px;scroll-padding-top:var(--bar)}
+nav{position:fixed;inset:0 0 auto;z-index:10;width:100%;height:var(--bar);padding:0 6.5%;
+  background:rgba(14,12,39,.76);-webkit-backdrop-filter:blur(20px) saturate(150%);
+  backdrop-filter:blur(20px) saturate(150%);border-bottom:1px solid #ffffff1c;
+  box-shadow:0 5px 24px #08051b22}
+@media(max-width:760px){
+  :root{--bar:68px}
+  nav.open div{left:6.5%;top:calc(100% + 6px);max-height:calc(100dvh - var(--bar) - 16px);overflow:auto;justify-content:flex-start;border:1px solid #ffffff21;background:#191633fa}
+  #stack #spotlight{top:calc(var(--bar) + 6px)}
+}
 </style>
-<header id="home"><canvas aria-hidden="true"></canvas><nav><a class="logo" href="#home">SC<span>✦</span></a><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#stack">Tech stack</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="pill" id="resume" href="Srijani_Chowdhury_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens PDF in a new tab)">Résumé <svg viewBox="0 0 24 24" style="width:17px;height:17px" fill="none"><path style="fill:none;stroke:currentColor;stroke-width:1.6" d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg></a><button aria-label="Menu" aria-expanded="false" id="menu">☰</button></nav>
+<body><nav aria-label="Main"><a class="logo" href="#home">SC<span>✦</span></a><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#stack">Tech stack</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="pill" id="resume" href="Srijani_Chowdhury_Resume.pdf" target="_blank" rel="noopener" aria-label="Résumé (opens PDF in a new tab)">Résumé <svg viewBox="0 0 24 24" style="width:17px;height:17px" fill="none"><path style="fill:none;stroke:currentColor;stroke-width:1.6" d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg></a><button aria-label="Menu" aria-expanded="false" id="menu">☰</button></nav>
+<header id="home"><canvas aria-hidden="true"></canvas>
 <div class="hero"><small>✦ &nbsp; Hi, I’m &nbsp; ✦</small><h1>Srijani <em>Chowdhury</em></h1><p>Full Stack Software Engineer</p><div class="actions"><a class="pill primary" href="#projects">View projects</a><a class="pill" href="#contact">Get in touch</a></div>
 <div class="social"><a href="https://github.com/srijanichowdhury" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.2-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a>
 <a href="https://www.linkedin.com/in/srijanichowdhury/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M2 2h20v20H2zM5 9v10h3V9zm1.5-4a1.6 1.6 0 1 0 .01 3.2A1.6 1.6 0 0 0 6.5 5zM10 9v10h3v-5c0-3 3.5-3 3.5 0v5h3v-6c0-4.5-4.5-5.3-6.5-2.7V9z" fill-rule="evenodd"/></svg></a>
@@ -25,8 +37,9 @@ main,footer{width:min(86%,1080px);margin:auto}section{padding:100px 0;border-bot
 <div id="spotlight" aria-live="polite" aria-atomic="true"></div>
 <div id="skills" role="group" aria-label="Select a skill"></div>
 </div></section>
-<section id="about"><h2>About <em>me</em></h2><p>I’m Srijani, a full-stack engineer based in Bengaluru. I like finding the step people repeat every day and building a tool that takes it off their hands.</p>
-<p>At IDEN Systems, that means turning AI-generated responses into client reports and checking the data before it reaches the page. In my own projects, it’s the little things, like catching a missing name before a personalized email lands in your Gmail drafts.</p>
+<section id="about"><h2>About <em>me</em></h2><p>I’m Srijani, a full-stack engineer based in Bengaluru. I’ve worked on everything from transaction processing for financial services teams at PwC India to AI-assisted onboarding and reporting at IDEN Systems.</p>
+<p>As a founding engineer at IDEN, I built a reporting system that checks AI-generated data before turning it into 13-page client reports. I also helped teams spend less time on manual onboarding by automating how we extract information from job descriptions, including scanned documents.</p>
+<p>At PwC India, I reworked how our Salesforce services handled batches of transactions, cutting processing time by an estimated 30%. I raised test coverage for the core calculation engine from 74% to over 85% and shipped five major releases without a rollback.</p>
 <p>I studied Computer Science Engineering at VIT Chennai and graduated in 2025 with a B.Tech and an 8.58/10 CGPA.</p>
 <div class="credentials"><h3>Certifications & achievements</h3>
 <p><a href="https://drive.google.com/file/d/18BmbWzsKGqZnpXBb_ck0OxR52RwFIa_x/view">Google Cloud Certified Associate Cloud Engineer</a> · December 2025</p>
@@ -44,4 +57,17 @@ nav.addEventListener('click',event=>{
  nav.classList.toggle('open',expanded)
  menuButton.setAttribute('aria-expanded',String(expanded))
 })
-</script></html>
+function closeMenu(){
+ nav.classList.remove('open')
+ menuButton.setAttribute('aria-expanded','false')
+}
+document.addEventListener('click',event=>{
+ if(!nav.contains(event.target)) closeMenu()
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && nav.classList.contains('open')){
+  closeMenu()
+  menuButton.focus()
+ }
+})
+</script></body></html>
