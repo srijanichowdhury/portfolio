@@ -7,7 +7,7 @@ main,footer{width:min(86%,1080px);margin:auto}section{padding:100px 0;border-bot
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{dialog::backdrop{background:white}dialog[open]{position:absolute!important;top:0} body>*:not(dialog),dialog .row,dialog .art,dialog article a{display:none}html,body,dialog[open]{background:white;color:black;position:static;overflow:visible;width:100%;max-height:none;max-width:none;padding:0;border:0}dialog *{color:black!important;font:11pt/1.25 Arial}dialog h2{font-size:20pt}dialog h3{font-size:14pt;margin:4px 0}dialog article{display:block;padding:5px 0}dialog summary{padding:0}dialog summary:after{display:none}dialog p{margin:6px 0}}
 </style>
-<header id="home"><canvas aria-hidden="true"></canvas><nav><a class="logo" href="#home">SC<span>✦</span></a><div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#stack">Tech stack</a><a href="#about">About</a><a href="#contact">Contact</a></div><button class="pill" id="resume">Résumé <svg viewBox="0 0 24 24" style="width:17px;height:17px" fill="none"><path style="fill:none;stroke:currentColor;stroke-width:1.6" d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg></button><button aria-label="Menu" id="menu">☰</button></nav>
+<header id="home"><canvas aria-hidden="true"></canvas><nav><a class="logo" href="#home">SC<span>✦</span></a><div><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#stack">Tech stack</a><a href="#about">About</a><a href="#contact">Contact</a></div><button class="pill" id="resume">Résumé <svg viewBox="0 0 24 24" style="width:17px;height:17px" fill="none"><path style="fill:none;stroke:currentColor;stroke-width:1.6" d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg></button><button aria-label="Menu" aria-expanded="false" id="menu">☰</button></nav>
 <div class="hero"><small>✦ &nbsp; Hi, I’m &nbsp; ✦</small><h1>Srijani <em>Chowdhury</em></h1><p>Full Stack Software Engineer</p><div class="actions"><a class="pill primary" href="#projects">View projects</a><a class="pill" href="#contact">Get in touch</a></div>
 <div class="social"><a href="https://github.com/srijanichowdhury" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.3 1.8 1.3 1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.2-.3-.6-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 0"/></svg></a>
 <a href="https://www.linkedin.com/in/srijanichowdhury/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M2 2h20v20H2zM5 9v10h3V9zm1.5-4a1.6 1.6 0 1 0 .01 3.2A1.6 1.6 0 0 0 6.5 5zM10 9v10h3v-5c0-3 3.5-3 3.5 0v5h3v-6c0-4.5-4.5-5.3-6.5-2.7V9z" fill-rule="evenodd"/></svg></a>
@@ -36,7 +36,12 @@ main,footer{width:min(86%,1080px);margin:auto}section{padding:100px 0;border-bot
 <dialog aria-label="Résumé"><div class="row"><button class="pill" onclick="print()">Print / Save PDF</button><button onclick="this.closest('dialog').close()">Close ×</button></div><h2>Srijani Chowdhury</h2>Full Stack Software Engineer · Bengaluru, India<br>srijanichowdhury316@gmail.com</dialog>
 <script src="skills.js"></script><script src="sky.js"></script><script>
 const nav=document.querySelector('nav'),dialog=document.querySelector('dialog')
-nav.onclick=e=>nav.classList.toggle('open',e.target.id==='menu'&&!nav.classList.contains('open'))
+const menuButton=nav.querySelector('#menu')
+nav.addEventListener('click',event=>{
+ const expanded=event.target===menuButton && !nav.classList.contains('open')
+ nav.classList.toggle('open',expanded)
+ menuButton.setAttribute('aria-expanded',String(expanded))
+})
 for(const id of ['experience','projects','about']){
  const copy=document.getElementById(id).cloneNode(true)
  copy.querySelectorAll('details').forEach(d=>d.open=true)
